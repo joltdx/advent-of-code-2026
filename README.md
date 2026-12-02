@@ -1,5 +1,7 @@
 # Advent of Code 2026 — in Go
 
+## Structure
+
 One folder per day, each a standalone `main` package:
 
 ```text
