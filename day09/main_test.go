@@ -75,7 +75,19 @@ func TestPart2(t *testing.T) {
 		input string
 		want  int
 	}{
-		{"example", example, 0},
+		{"example", example, 662985},
+		{"larger", `
+..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........
+`, 2663193},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
