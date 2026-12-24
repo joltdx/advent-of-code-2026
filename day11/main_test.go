@@ -8,9 +8,18 @@ import (
 // Example input from the puzzle text. Backtick strings are raw: newlines and
 // spaces are kept exactly, so don't indent the lines inside them.
 const example = `
-paste
-example
-here
+acc = acc + 48 if acc < 460
+acc = 1538 - acc
+acc = 2109 - acc if acc > 1055
+acc = acc + 513
+acc = acc + -8 if acc > 1554
+acc = 3937 - acc
+acc = 4773 - acc if acc > 2385
+acc = acc + 1 if acc > 2380
+acc = 4765 - acc if acc < 2382
+acc = acc + -1 if acc < 2384
+acc = 4769 - acc if acc < 2385
+acc = acc + -359
 `
 
 // tidy removes the leading/trailing newlines that come from writing a raw
@@ -26,20 +35,7 @@ func TestPart1(t *testing.T) {
 		input string
 		want  int
 	}{
-		{"example", `
-acc = acc + 48 if acc < 460
-acc = 1538 - acc
-acc = 2109 - acc if acc > 1055
-acc = acc + 513
-acc = acc + -8 if acc > 1554
-acc = 3937 - acc
-acc = 4773 - acc if acc > 2385
-acc = acc + 1 if acc > 2380
-acc = 4765 - acc if acc < 2382
-acc = acc + -1 if acc < 2384
-acc = 4769 - acc if acc < 2385
-acc = acc + -359
-`, 3545},
+		{"example", example, 3545},
 		// {"single line", "abc", 0},
 		// {"edge case", `
 		// ...
@@ -60,7 +56,7 @@ func TestPart2(t *testing.T) {
 		input string
 		want  int
 	}{
-		{"example", example, 0},
+		{"example", example, 40},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
